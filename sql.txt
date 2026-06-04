@@ -1,0 +1,56 @@
+create table func(
+    codfunc number (10) primary key,
+    nome varchar (30),
+    sobrenome varchar (30),
+    cargo varchar (30),
+    salario number (10, 2)
+);
+
+insert into func
+values (1, 'Astorgildo', 'Pena', 'Contador', 5600);
+
+insert into func
+values (2, 'Romualdo', 'Silva', 'Secretário', 3200);
+
+insert into func
+values (3, 'Carlos', 'do Carmo', 'Almoxarife', 5000);
+
+insert into func
+values (4, 'José', 'Antunes', 'Escriturário', 4000);
+
+insert into func
+values (5, 'Antonio', 'do Souto', 'Caixa', 3500);
+
+insert into func
+values (6, 'Célia', 'Duarte', 'CEO', 10000);
+
+create view basica as
+select nome, sobrenome, cargo from func;
+
+select * from basica;
+
+create view completa as
+select * from func
+where salario > 5000;
+
+select * from completa;
+
+drop view basica;
+
+create sequence auto
+minvalue 7
+maxvalue 1000
+start with 7
+increment by 1
+cache 5;
+
+select * from user_sequences;
+
+insert into FUNC
+values (auto.nextval, 'Gerolina', 'Sousa', 'Jardinagem', 3800);
+
+insert into func
+values (auto.nextval, 'Gebualdo', 'Bacana', 'Compliance', 4800);
+
+select * from func order by codfunc desc;
+

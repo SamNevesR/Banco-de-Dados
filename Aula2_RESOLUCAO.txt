@@ -1,0 +1,56 @@
+create table alunos
+ 
+( nome varchar2(20),
+
+  sobrenome varchar2(11),
+
+  cd_aluno number(30),
+
+  status     varchar2(30),
+
+
+  PRIMARY KEY (cd_aluno));
+
+create sequence SQ_ALUNO
+   MINVALUE 1
+   MAXVALUE 10000
+   START WITH 1
+   INCREMENT BY 10
+   CACHE 5;
+
+insert into alunos values ('Marcelo', 'Diniz', sq_aluno.nextval, 'Aprovado');
+
+create or replace procedure aprova_aluno (p_cdaluno in number)
+
+is
+
+begin
+
+update alunos
+
+set status='APROVADO'
+
+where cd_aluno=p_cdaluno;
+
+end;
+
+create or replace procedure exclui_aluno (p_nome in varchar)
+
+is
+
+begin
+
+delete from alunos
+
+
+where lower(nome)=p_nome;
+
+end;
+
+begin
+
+exclui_aluno('marcelo');
+
+end;
+
+
